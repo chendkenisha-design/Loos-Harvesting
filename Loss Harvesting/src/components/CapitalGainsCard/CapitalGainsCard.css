@@ -1,0 +1,350 @@
+/* ==============================
+   CAPITAL GAINS CARDS WRAPPER
+   ============================== */
+.gains-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+/* ==============================
+   SHARED CARD BASE
+   ============================== */
+.gains-card {
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.gains-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ==============================
+   PRE-HARVESTING (DARK) CARD
+   ============================== */
+.gains-card--dark {
+  background: linear-gradient(145deg, #181b2e 0%, #131520 60%, #0f1120 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.gains-card--dark::before {
+  background: radial-gradient(ellipse at 80% 0%, rgba(59, 130, 246, 0.06) 0%, transparent 60%);
+}
+
+/* ==============================
+   AFTER-HARVESTING (BLUE) CARD
+   ============================== */
+.gains-card--blue {
+  background: linear-gradient(145deg, #0c2d5c 0%, #0f3460 40%, #0a1e3d 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: var(--shadow-card), var(--shadow-glow-blue);
+}
+
+.gains-card--blue::before {
+  background: radial-gradient(ellipse at 20% 100%, rgba(99, 179, 237, 0.08) 0%, transparent 60%);
+}
+
+/* ==============================
+   CARD HEADER
+   ============================== */
+.gains-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.gains-card__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gains-card--blue .gains-card__title {
+  color: rgba(147, 197, 253, 0.8);
+}
+
+.gains-card__badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gains-card__badge--dark {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.gains-card__badge--blue {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* ==============================
+   GAIN ROWS
+   ============================== */
+.gains-card__section {
+  margin-bottom: var(--space-4);
+}
+
+.gains-card__section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gains-card--blue .gains-card__section-label {
+  color: rgba(147, 197, 253, 0.5);
+}
+
+.gains-card__section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-divider);
+}
+
+.gains-card--blue .gains-card__section-label::after {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.gains-card__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gains-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  transition: background var(--transition-fast);
+}
+
+.gains-card--blue .gains-card__row {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.gains-card__row-label {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.gains-card--blue .gains-card__row-label {
+  color: rgba(147, 197, 253, 0.7);
+}
+
+.gains-card__row-value {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-normal);
+}
+
+.gains-card__row--net .gains-card__row-label {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-size: 13px;
+}
+
+.gains-card--blue .gains-card__row--net .gains-card__row-label {
+  color: rgba(219, 234, 254, 0.9);
+}
+
+.gains-card__row--net .gains-card__row-value {
+  font-size: 14px;
+}
+
+.gains-card__row--net {
+  background: rgba(255, 255, 255, 0.04);
+  margin-top: 4px;
+}
+
+.gains-card--blue .gains-card__row--net {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   DIVIDER
+   ============================== */
+.gains-card__divider {
+  height: 1px;
+  background: var(--color-divider);
+  margin: var(--space-4) 0;
+}
+
+.gains-card--blue .gains-card__divider {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* ==============================
+   TOTAL REALISED
+   ============================== */
+.gains-card__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+}
+
+.gains-card--dark .gains-card__total {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.gains-card--blue .gains-card__total {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.gains-card__total-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.gains-card--blue .gains-card__total-label {
+  color: rgba(147, 197, 253, 0.8);
+}
+
+.gains-card__total-value {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+  transition: all var(--transition-normal);
+}
+
+.gains-card--blue .gains-card__total-value {
+  color: #fff;
+}
+
+/* ==============================
+   SAVINGS BANNER
+   ============================== */
+.gains-card__savings {
+  margin-top: var(--space-4);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  animation: slideInRight 0.3s ease both;
+}
+
+.gains-card__savings-icon {
+  width: 28px;
+  height: 28px;
+  background: rgba(34, 197, 94, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-gain);
+}
+
+.gains-card__savings-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.gains-card__savings-amount {
+  font-weight: 700;
+  color: var(--color-gain);
+}
+
+/* ==============================
+   SKELETON LOADING
+   ============================== */
+.gains-card--skeleton .skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 900px) {
+  .gains-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   EXECUTE BUTTON
+   ============================== */
+.gains-card__btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  background: var(--color-primary);
+  color: white;
+  margin-top: var(--space-4);
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.gains-card__btn:hover:not(:disabled) {
+  background: var(--color-accent);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+}
+
+.gains-card__btn:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-dim);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+

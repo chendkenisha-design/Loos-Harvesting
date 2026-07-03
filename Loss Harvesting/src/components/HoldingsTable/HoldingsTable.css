@@ -1,0 +1,430 @@
+/* ==============================
+   HOLDINGS TABLE CONTAINER
+   ============================== */
+.holdings {
+  background: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 0.5s ease both;
+  animation-delay: 0.1s;
+}
+
+/* ==============================
+   TABLE HEADER BAR
+   ============================== */
+.holdings__header {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.holdings__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.holdings__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--color-primary-light);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.holdings__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.holdings__selected-info {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.holdings__selected-info span {
+  color: var(--color-primary-light);
+  font-weight: 600;
+}
+
+/* ==============================
+   SCROLL WRAPPER
+   ============================== */
+.holdings__scroll {
+  overflow-x: auto;
+}
+
+/* ==============================
+   TABLE
+   ============================== */
+.holdings__table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+/* ==============================
+   TABLE HEAD
+   ============================== */
+.holdings__thead {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.holdings__th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.holdings__th--center {
+  text-align: center;
+}
+
+.holdings__th--right {
+  text-align: right;
+}
+
+.holdings__th--checkbox {
+  width: 48px;
+  padding-left: var(--space-5);
+}
+
+/* ==============================
+   TABLE BODY ROWS
+   ============================== */
+.holdings__row {
+  border-bottom: 1px solid var(--color-divider);
+  transition: background var(--transition-fast);
+  cursor: pointer;
+}
+
+.holdings__row:last-child {
+  border-bottom: none;
+}
+
+.holdings__row:hover {
+  background: var(--color-row-hover);
+}
+
+.holdings__row--selected {
+  background: var(--color-row-selected) !important;
+}
+
+.holdings__row--selected:hover {
+  background: rgba(59, 130, 246, 0.09) !important;
+}
+
+/* ==============================
+   TABLE CELLS
+   ============================== */
+.holdings__td {
+  padding: 14px;
+  vertical-align: middle;
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.holdings__td--checkbox {
+  padding-left: var(--space-5);
+  width: 48px;
+}
+
+.holdings__td--right {
+  text-align: right;
+}
+
+.holdings__td--center {
+  text-align: center;
+}
+
+/* ==============================
+   CUSTOM CHECKBOX
+   ============================== */
+.holdings__checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.holdings__checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--color-text-dim);
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.holdings__checkbox:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.holdings__checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 7px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.holdings__checkbox:indeterminate {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.holdings__checkbox:indeterminate::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 2px;
+  background: white;
+  border-radius: 1px;
+}
+
+.holdings__checkbox:hover:not(:checked) {
+  border-color: var(--color-primary-light);
+}
+
+/* ==============================
+   ASSET CELL
+   ============================== */
+.holdings__asset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.holdings__asset-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-surface);
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+}
+
+.holdings__asset-logo-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-surface-2), var(--bg-surface));
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.holdings__asset-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.holdings__asset-symbol {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+}
+
+.holdings__asset-name {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==============================
+   HOLDINGS CELL
+   ============================== */
+.holdings__cell-primary {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.holdings__cell-secondary {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==============================
+   GAIN CELL
+   ============================== */
+.holdings__gain-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.holdings__gain-value {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.holdings__gain-balance {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.holdings__gain-nil {
+  font-size: 13px;
+  color: var(--color-text-dim);
+}
+
+/* ==============================
+   AMOUNT TO SELL CELL
+   ============================== */
+.holdings__amount-sell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  animation: fadeIn 0.2s ease both;
+}
+
+.holdings__amount-sell--active {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--color-primary-light);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.holdings__amount-sell--empty {
+  color: var(--color-text-dim);
+}
+
+/* ==============================
+   SKELETON ROWS
+   ============================== */
+.holdings__skeleton-row td {
+  padding: 14px;
+}
+
+.skeleton-cell {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ==============================
+   EMPTY STATE
+   ============================== */
+.holdings__empty {
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.holdings__empty-icon {
+  font-size: 40px;
+  margin-bottom: var(--space-3);
+  opacity: 0.4;
+}
+
+.holdings__empty-text {
+  font-size: 14px;
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+.holdings__footer {
+  padding: 12px var(--space-6);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+}
+
+.holdings__footer-text {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ==============================
+   INFO TOOLTIP
+   ============================== */
+.holdings__info-icon {
+  color: var(--color-text-muted);
+  cursor: help;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .holdings__header {
+    padding: var(--space-4);
+  }
+  .holdings__th,
+  .holdings__td {
+    padding: 10px;
+  }
+}
